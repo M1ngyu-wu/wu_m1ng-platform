@@ -346,6 +346,11 @@
   for (const link of document.querySelectorAll('a[data-module-link="codesprint"]')) {
     link.href = href('codesprint');
   }
+  const codeSprintLocal = query('[data-codesprint-local]');
+  if (codeSprintLocal && location.protocol === 'file:') {
+    codeSprintLocal.href = href('codesprint');
+    codeSprintLocal.hidden = false;
+  }
   bindDialogs();
   bindDashboard();
   bindSettings();

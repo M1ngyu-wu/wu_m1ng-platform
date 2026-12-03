@@ -93,20 +93,23 @@ async function main() {
     options: {
       'base-path': { type: 'string', default: '/' },
       'public-codesprint': { type: 'boolean' },
+      'portal-only': { type: 'boolean' },
       port: { type: 'string', default: '4173' },
     },
   });
   const [folder = 'dist'] = positionals;
   const preview = folder === '.preview';
-  if (positionals.length > 1 || !['dist', '.preview'].includes(folder) || (preview && values['public-codesprint'])) {
-    throw new Error('Usage: node scripts/preview.mjs [dist|.preview] [--port 4173] [--base-path /prefix] [--public-codesprint]');
+  const portalOnly = values['portal-only'] === true;
+  if (positionals.length > 1 || !['dist', '.preview'].includes(folder) ||
+    (preview && (values['public-codesprint'] || portalOnly)) || (portalOnly && values['public-codesprint'])) {
+    throw new Error('Usage: node scripts/preview.mjs [dist|.preview] [--port 4173] [--base-path /prefix] [--portal-only|--public-codesprint]');
   }
   const port = Number(values.port);
   if (!/^\d+$/.test(values.port) || port > 65535) throw new Error('--port must be an integer from 0 to 65535');
 
   const directory = path.join(projectRoot, folder);
   const basePath = normalizeBasePath(values['base-path']);
-  const { files } = await verifySite(directory, { preview, basePath });
+  const { files } = await verifySite(directory, { preview, basePath, portalOnly });
 
   const server = createServer((request, response) => {
     const activePort = server.address().port;

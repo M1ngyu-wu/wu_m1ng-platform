@@ -74,13 +74,18 @@ async function main() {
   const { values } = parseArgs({ options: {
     'local-cpp': { type: 'string' },
     codesprint: { type: 'string' },
+    'portal-only': { type: 'boolean' },
     'public-codesprint': { type: 'boolean' },
     'base-path': { type: 'string', default: '/' },
     pair: { type: 'boolean' },
   } });
   const cpp = values['local-cpp'];
+  const portalOnly = values['portal-only'] === true;
   const codeSprint = values.codesprint ?? path.join(projectRoot, '.work', 'codesprint', 'out');
   const publicCodeSprint = values['public-codesprint'] === true;
+  if (portalOnly && (cpp !== undefined || values.codesprint !== undefined || publicCodeSprint || values.pair)) {
+    throw new Error('--portal-only cannot include module exports or private previews.');
+  }
   if (cpp === '' || codeSprint === '') throw new Error('Provide a directory for each requested preview input.');
   if (publicCodeSprint && (!values.codesprint || cpp)) {
     throw new Error('--public-codesprint requires a reviewed --codesprint export and cannot be used with --local-cpp.');
@@ -118,14 +123,15 @@ async function main() {
     try {
       const source = path.join(projectRoot, 'src');
       requireExactFiles(await listFiles(source), site.portalFiles, 'Portal source');
-      if (!(await realDirectoryExists(codeSprint))) {
+      if (!portalOnly && !(await realDirectoryExists(codeSprint))) {
         throw new Error('CodeSprint static export is missing. Build CDSPR2.0 first using integrations/codesprint/README.md.');
       }
       const [first, second] = outputs;
-      await copyFiles(source, first.staged, site.portalFiles.filter(file => file !== 'codesprint/index.html'));
-      await mountCodeSprint(codeSprint, path.join(first.staged, 'codesprint'));
+      const portalFiles = portalOnly ? site.portalFiles : site.portalFiles.filter(file => file !== 'codesprint/index.html');
+      await copyFiles(source, first.staged, portalFiles);
+      if (!portalOnly) await mountCodeSprint(codeSprint, path.join(first.staged, 'codesprint'));
       if (first.name === '.preview' && cpp) await mountCpp(cpp, path.join(first.staged, 'cpp'));
-      const firstResult = await verifySite(first.staged, { preview: first.name === '.preview', basePath });
+      const firstResult = await verifySite(first.staged, { preview: first.name === '.preview', basePath, portalOnly });
       const results = [firstResult];
       if (second) {
         // The preview is derived from the verified public snapshot before adding the private module.

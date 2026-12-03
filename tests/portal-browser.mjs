@@ -97,6 +97,14 @@ try {
   assert.equal(phone.url(), `${origin}${site.projectBasePath}/ctf/`);
   await phone.locator('.back-link').click();
   assert.equal(phone.url(), `${origin}${site.projectBasePath}/`);
+  if (!availableFiles.has('codesprint/monaco/vs/loader.js')) {
+    await phone.locator('.mobile-navigation [data-mobile-open]').click();
+    await phone.locator('[data-mobile-dialog] [data-module-link="codesprint"]').click();
+    assert.equal(phone.url(), `${origin}${site.projectBasePath}/codesprint/`);
+    assert.equal(await phone.getByText('公开训练暂未开放。', { exact: false }).isVisible(), true);
+    assert.equal(await phone.locator('[data-codesprint-local]').isVisible(), false);
+    assert.equal((await phone.reload())?.status(), 200);
+  }
   await mobile.close();
 
   if (availableFiles.has('cpp/app.js')) {
