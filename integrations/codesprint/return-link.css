@@ -1,0 +1,52 @@
+.codesprint-portal-nav {
+    --portal-nav-background: #f9fbfd;
+    --portal-nav-text: #182536;
+    --portal-nav-accent: #006673;
+    --portal-nav-border: #d8e2eb;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    min-height: 3rem;
+    padding: 0.35rem clamp(0.75rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--portal-nav-border);
+    background: var(--portal-nav-background);
+    color: var(--portal-nav-text);
+    font: 600 0.875rem/1.4 Inter, "Microsoft YaHei UI", system-ui, sans-serif;
+}
+
+[data-portal-theme="dark"] .codesprint-portal-nav {
+    --portal-nav-background: #0d1623;
+    --portal-nav-text: #e9f2fb;
+    --portal-nav-accent: #71dce4;
+    --portal-nav-border: #233447;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-portal-theme]) .codesprint-portal-nav {
+        --portal-nav-background: #0d1623;
+        --portal-nav-text: #e9f2fb;
+        --portal-nav-accent: #71dce4;
+        --portal-nav-border: #233447;
+    }
+}
+
+.codesprint-portal-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    color: var(--portal-nav-accent);
+}
+
+.codesprint-portal-nav a:hover {
+    text-decoration: underline;
+}
+
+.codesprint-portal-nav a:focus-visible {
+    outline: 2px solid var(--portal-nav-accent);
+    outline-offset: 3px;
+}
+
+.codesprint-portal-nav a:last-child {
+    margin-inline-start: auto;
+}

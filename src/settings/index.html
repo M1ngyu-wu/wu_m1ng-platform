@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作台设置 · wu_m1ng</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+  <script defer src="../assets/portal.js"></script>
+</head>
+<body data-portal-root="../" data-page="settings">
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <div data-portal-navigation></div>
+  <main id="main" class="workspace settings-workspace">
+    <a class="back-link" href="../">返回工作台</a>
+    <header class="page-heading"><h1>工作台设置</h1><p>主题和首页布局保存在当前浏览器。</p></header>
+    <section class="panel settings-panel" aria-labelledby="theme-title">
+      <h2 id="theme-title">外观</h2>
+      <fieldset class="theme-picker">
+        <legend>主题模式</legend>
+        <label><input type="radio" name="theme" value="system" checked><span>跟随系统</span></label>
+        <label><input type="radio" name="theme" value="light"><span>浅色</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>深色</span></label>
+      </fieldset>
+    </section>
+    <section class="panel settings-panel" aria-labelledby="layout-title">
+      <div class="section-header"><h2 id="layout-title">首页组件</h2><button class="text-link" type="button" data-reset-layout>恢复默认布局</button></div>
+      <p class="muted">选择要显示的组件，或调整它们的顺序。</p>
+      <div data-widget-settings></div>
+    </section>
+    <section id="cpp-link" class="panel settings-panel" aria-labelledby="cpp-link-title">
+      <h2 id="cpp-link-title">C++ 工作台地址</h2>
+      <p class="muted" id="cpp-link-help">保存原站的 HTTPS 地址，以便从门户打开。地址仅保存在当前浏览器。</p>
+      <form class="link-form" data-cpp-settings>
+        <label for="cpp-url">原站地址</label>
+        <input type="url" id="cpp-url" name="cpp-url" aria-describedby="cpp-link-help" placeholder="https://" autocomplete="off" spellcheck="false" required>
+        <div class="page-actions"><button class="button button-primary" type="submit">保存地址</button><button class="button button-secondary" type="button" data-clear-cpp>清除地址</button></div>
+        <p class="muted" role="status" data-cpp-status></p>
+      </form>
+    </section>
+    <p class="visually-hidden" role="status" aria-live="polite" data-setting-status></p>
+  </main>
+</body>
+</html>

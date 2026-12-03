@@ -1,0 +1,20 @@
+{
+  "projectBasePath": "/wu_m1ng-platform",
+  "portalFiles": [
+    "index.html",
+    "ctf/index.html",
+    "cpp/index.html",
+    "codesprint/index.html",
+    "settings/index.html",
+    "assets/portal.css",
+    "assets/portal.js"
+  ],
+  "cppPreviewFiles": [
+    "index.html",
+    "app.js",
+    "data.js",
+    "model.js",
+    "style.css",
+    "workbook-index.js"
+  ]
+}

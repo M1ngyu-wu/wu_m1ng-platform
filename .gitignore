@@ -1,0 +1,14 @@
+/dist/
+/.preview/
+/.work/
+node_modules/
+.env
+.env.*
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+/docs/codesprint-acceptance.md
+/docs/project-baselines.md
+/docs/release-baseline-round-59.md
